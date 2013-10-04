@@ -1,0 +1,1 @@
+Welcome to the google-api-ads-ruby wiki!
