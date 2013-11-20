@@ -1,0 +1,44 @@
+# Introduction
+
+An authorization method is a schema the client application uses to gain access to account information. AdWords, DoubleClick AdExchange Buyer and DFP APIs support several authorization methods including ClientLogin, OAuth1.0a and OAuth2.0. If you are still using an email address and a password to access the API, you are using the !ClientLogin method which is now [deprecated and is scheduled for sunset](https://developers.google.com/accounts/docs/AuthForInstalledApps).
+
+Previously, in a [blog post](http://googleadsdeveloper.blogspot.com/2012/08/oauth-in-ads-apis.html) we've covered general aspects of OAuth2.0 authorization and its benefits. This article will focus on using these methods within the [official Ruby client library](http://code.google.com/p/google-api-ads-ruby).
+
+# Creating an application identifier
+
+In order to use the OAuth2.0 authorization with Google services, you need to create an application identifier and secret. Create a new application in the [Google APIs](https://code.google.com/apis/console) console and check the [access page](https://code.google.com/apis/console#access) under the Client ID section:
+
+![API Access Page](https://lh6.googleusercontent.com/-Pi3VRod25yI/UGBKTOGY4XI/AAAAAAAAAHI/3ZBiwOXhxDY/s1006/blog2.png)
+
+The Client ID and secret values are the parameters you will need in the next step.
+
+# Setting up the client library
+
+All required settings can be configured via the relevant API configuration file ([AdWords](http://code.google.com/p/google-api-ads-ruby/source/browse/adwords_api/adwords_api.yml), [DFP](http://code.google.com/p/google-api-ads-ruby/source/browse/dfp_api/dfp_api.yml)). You can also pass them as a Hash in the constructor if this is the way you initialize the library.
+
+The required parameters are:
+
+
+    :authentication:
+     :method: OAuth2                    # tells the library to use the OAuth2.0 method
+     :oauth2_client_id: CLIENT_ID_HERE  # used to specify the client ID from the previous step
+     :oauth2_client_secret: SECRET_HERE # used to specify the secret from the previous step
+    ...
+
+There are a few optional parameters listed in the [configuration file example](http://code.google.com/p/google-api-ads-ruby/source/browse/adwords_api/adwords_api.yml#15). See the [OAuth2.0](https://developers.google.com/accounts/docs/OAuth2InstalledApp) documentation for more details.
+
+# Running OAuth2.0 example
+
+Each of our [client libraries](https://developers.google.com/adwords/api/docs/clientlibraries) provides a simple example of how to execute a request with OAuth2.0 authentication. For Ruby see the [AdWords example](http://code.google.com/p/google-api-ads-ruby/source/browse/adwords_api/examples/v201206/misc/use_oauth2.rb) and the [DFP example](http://code.google.com/p/google-api-ads-ruby/source/browse/dfp_api/examples/v201208/common/oauth2_handling.rb) on git. These examples require 'Installed App' application type client identification.
+
+Provided the configuration file was set up correctly, you will get an authentication URL and a  prompt for the verification string when running this example from the command line. Copy and paste the auth URL into a browser to obtain the verification string. You will need to log in with your AdWords account credentials.
+
+![Two screenshots showing the process for getting a verification string](https://lh3.googleusercontent.com/-JT98Oob54ro/UGBKTDeCjkI/AAAAAAAAAHM/oU7D0D1nJc0/s716/blog1.png)
+
+Once you type (or copy) the verification string back to the example, you should see the query result.
+
+# Using OAuth2.0 in a web application
+
+When developing a web application, it is inconvenient to ask the user to copy and paste URLs and verification codes. Instead, a URL callback is used, which is a URL to which the user will be redirected upon a successful authorization. The default callback URL can be set up during the client ID creation process but it can also be altered by the client application. With the client libraries, you can provide the callback URL in the configuration file or via 'authorize' call parameters.
+
+The verification code will be passed as one of the GET parameters and can be obtained by the application. In order to demonstrate this, we've [created a more complex sample application](http://googleadsdeveloper.blogspot.com/2012/06/new-demo-application-using-adwords-api.html) which demonstrates full authentication cycle as well as actual API calls and response processing. The application is built with [Ruby on Rails](http://rubyonrails.org/) and was updated to use the OAuth2.0 method recently.
