@@ -2,7 +2,7 @@
 
 An authorization method is a schema the client application uses to gain access to account information. AdWords, DoubleClick AdExchange Buyer and DFP APIs support several authorization methods including ClientLogin, OAuth1.0a and OAuth2.0. If you are still using an email address and a password to access the API, you are using the !ClientLogin method which is now [deprecated and is scheduled for sunset](https://developers.google.com/accounts/docs/AuthForInstalledApps).
 
-Previously, in a [blog post](http://googleadsdeveloper.blogspot.com/2012/08/oauth-in-ads-apis.html) we've covered general aspects of OAuth2.0 authorization and its benefits. This article will focus on using these methods within the [official Ruby client library](http://code.google.com/p/google-api-ads-ruby).
+Previously, in a [blog post](http://googleadsdeveloper.blogspot.com/2012/08/oauth-in-ads-apis.html) we've covered general aspects of OAuth2.0 authorization and its benefits. This article will focus on using these methods within the [official Ruby client library](https://github.com/googleads/google-api-ads-ruby).
 
 # Creating an application identifier
 
@@ -14,7 +14,7 @@ The Client ID and secret values are the parameters you will need in the next ste
 
 # Setting up the client library
 
-All required settings can be configured via the relevant API configuration file ([AdWords](http://code.google.com/p/google-api-ads-ruby/source/browse/adwords_api/adwords_api.yml), [DFP](http://code.google.com/p/google-api-ads-ruby/source/browse/dfp_api/dfp_api.yml)). You can also pass them as a Hash in the constructor if this is the way you initialize the library.
+All required settings can be configured via the relevant API configuration file ([AdWords](https://github.com/googleads/google-api-ads-ruby/blob/master/adwords_api/adwords_api.yml), [DFP](https://github.com/googleads/google-api-ads-ruby/blob/master/dfp_api/dfp_api.yml)). You can also pass them as a Hash in the constructor if this is the way you initialize the library.
 
 The required parameters are:
 
@@ -25,11 +25,11 @@ The required parameters are:
      :oauth2_client_secret: SECRET_HERE # used to specify the secret from the previous step
     ...
 
-There are a few optional parameters listed in the [configuration file example](http://code.google.com/p/google-api-ads-ruby/source/browse/adwords_api/adwords_api.yml#15). See the [OAuth2.0](https://developers.google.com/accounts/docs/OAuth2InstalledApp) documentation for more details.
+There are a few optional parameters listed in the [configuration file example](https://github.com/googleads/google-api-ads-ruby/blob/master/adwords_api/adwords_api.yml#L15). See the [OAuth2.0](https://developers.google.com/accounts/docs/OAuth2InstalledApp) documentation for more details.
 
 # Running OAuth2.0 example
 
-Each of our [client libraries](https://developers.google.com/adwords/api/docs/clientlibraries) provides a simple example of how to execute a request with OAuth2.0 authentication. For Ruby see the [AdWords example](http://code.google.com/p/google-api-ads-ruby/source/browse/adwords_api/examples/v201206/misc/use_oauth2.rb) and the [DFP example](http://code.google.com/p/google-api-ads-ruby/source/browse/dfp_api/examples/v201208/common/oauth2_handling.rb) on git. These examples require 'Installed App' application type client identification.
+Each example in our [client libraries](https://developers.google.com/adwords/api/docs/clientlibraries) shows how to execute a request with OAuth2.0 authentication. For Ruby see the [AdWords example](https://github.com/googleads/google-api-ads-ruby/blob/master/adwords_api/examples/v201309/misc/setup_oauth2.rb) and the [DFP example](https://github.com/googleads/google-api-ads-ruby/blob/master/dfp_api/examples/v201311/common/setup_oauth2.rb) on git. These examples require 'Installed App' application type client identification.
 
 Provided the configuration file was set up correctly, you will get an authentication URL and a  prompt for the verification string when running this example from the command line. Copy and paste the auth URL into a browser to obtain the verification string. You will need to log in with your AdWords account credentials.
 
