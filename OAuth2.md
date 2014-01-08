@@ -8,7 +8,7 @@ Previously, in a [blog post](http://googleadsdeveloper.blogspot.com/2012/08/oaut
 
 In order to use the OAuth2.0 authorization with Google services, you need to create an application identifier and secret. Create a new application in the [Google APIs](https://code.google.com/apis/console) console and check the [access page](https://code.google.com/apis/console#access) under the Client ID section:
 
-![API Access Page](https://lh6.googleusercontent.com/-Pi3VRod25yI/UGBKTOGY4XI/AAAAAAAAAHI/3ZBiwOXhxDY/s1006/blog2.png)
+![API Access Page](https://lh5.googleusercontent.com/-pIBySF-6Zkw/Up4dEDu3b5I/AAAAAAAAAfk/n1ydyPtn4lc/w870-h478-no/screen-for-wiki.png)
 
 The Client ID and secret values are the parameters you will need in the next step.
 
