@@ -15,7 +15,7 @@ Visit [Google Cloud Console](https://cloud.google.com/console) and:
 1. The newly created project should automatically open. Click **APIs & auth** to expand the menu, and then click **Credentials**.
 1. Click **CREATE NEW CLIENT ID** to create a new client identifier and client secret.
 1. Choose either **Installed application** or **Web application** depending on the style of your application
- * If you wish to use our sample code [generate_offline_credentials.pl](https://github.com/googleads/googleads-perl-lib/blob/master/examples/oauth/generate_offline_credentials.pl) to generate a refresh token, then you have to choose **Installed application**.
+ * If you wish to use our sample code [setup_oauth2.rb](https://github.com/googleads/google-api-ads-ruby/blob/master/adwords_api/examples/v201309/misc/setup_oauth2.rb) to generate a refresh token, then you have to choose **Installed application**.
  * If you choose **Web application**, you will also need to write your own web application that can complete the OAuth 2.0 flow.
 1. Click **CREATE CLIENT ID** to complete the registration. Client ID and client secret will be created and displayed.
 
