@@ -6,9 +6,20 @@ Previously, in a [blog post](http://googleadsdeveloper.blogspot.com/2012/08/oaut
 
 # Creating an application identifier
 
-In order to use the OAuth2.0 authorization with Google services, you need to create an application identifier and secret. Create a new application in the [Google APIs](https://code.google.com/apis/console) console and check the [access page](https://code.google.com/apis/console#access) under the Client ID section:
+In order to use the OAuth2.0 authorization with Google services, you need to create an application identifier and secret.
 
-![API Access Page](https://lh5.googleusercontent.com/-pIBySF-6Zkw/Up4dEDu3b5I/AAAAAAAAAfk/n1ydyPtn4lc/w870-h478-no/screen-for-wiki.png)
+Visit [Google Cloud Console](https://cloud.google.com/console) and:
+
+1. Click **CREATE PROJECT** to create a new project.
+1. Enter the Project Name (and optionally, choose your own Project ID), and click **Create**.
+1. The newly created project should automatically open. Click **APIs & auth** to expand the menu, and then click **Credentials**.
+1. Click **CREATE NEW CLIENT ID** to create a new client identifier and client secret.
+1. Choose either **Installed application** or **Web application** depending on the style of your application
+ * If you wish to use our sample code [generate_offline_credentials.pl](https://github.com/googleads/googleads-perl-lib/blob/master/examples/oauth/generate_offline_credentials.pl) to generate a refresh token, then you have to choose **Installed application**.
+ * If you choose **Web application**, you will also need to write your own web application that can complete the OAuth 2.0 flow.
+1. Click **CREATE CLIENT ID** to complete the registration. Client ID and client secret will be created and displayed.
+
+![API Access Page](https://developers.google.com/adwords/api/images/oauth2-client-id-secret.png)
 
 The Client ID and secret values are the parameters you will need in the next step.
 
