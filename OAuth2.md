@@ -17,6 +17,7 @@ Visit [Google Cloud Console](https://cloud.google.com/console) and:
 1. Choose either **Installed application** or **Web application** depending on the style of your application
  * If you wish to use our sample code [setup_oauth2.rb](https://github.com/googleads/google-api-ads-ruby/blob/master/adwords_api/examples/v201309/misc/setup_oauth2.rb) to generate a refresh token, then you have to choose **Installed application**.
  * If you choose **Web application**, you will also need to write your own web application that can complete the OAuth 2.0 flow.
+1. Click **Consent screen** and fill out the **Product name** field.
 1. Click **CREATE CLIENT ID** to complete the registration. Client ID and client secret will be created and displayed.
 
 ![API Access Page](https://developers.google.com/adwords/api/images/oauth2-client-id-secret.png)
