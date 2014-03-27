@@ -64,7 +64,7 @@ The default constructor will load library configuration from `~/dfp_api.yml` fil
 
 To obtain OAuth2 client credentials, follow instructions on the wiki:
 
-> http://code.google.com/p/google-api-ads-ruby/wiki/OAuth2
+> https://github.com/googleads/google-api-ads-ruby/wiki/OAuth2
 
 An example of configuration file is available as part of this library.
 
