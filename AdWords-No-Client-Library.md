@@ -16,14 +16,17 @@ should do the trick.
 
 # Authentication
 
-The first step in using the AdWords API is authenticating successfully. For that, you can simply use [authtoken.rb](http://code.google.com/p/google-api-adwords-ruby/source/browse/trunk/lib/adwords4r/authtoken.rb), part of the old client library source code, since it has no external dependencies other than *httpclient*.
+You will need to authenticate using OAuth 2.0 by adding an HTTP header. You can get an access token following the steps on our [OAuth 2.0 Guide](https://developers.google.com/accounts/docs/OAuth2InstalledApp#handlingtheresponse). These steps show how to set up the HTTP request in order to get the correct response, not using our client library. Unfortunately, using soap4r, you may need to manually patch the library a bit to add the HTTP headers.
 
-    require 'authtoken'
-    auth_token = AdWords::AuthToken.get_token(email, password, 'www.google.com', 443, true)
+The HTTP header to authenticate with OAuth 2.0 will be of the form:
+
+    Authorization: Bearer [access_token]
+
+The old method of authenticating using an AuthToken with ClientLogin is deprecated.
 
 # Service headers
 
-Login details are specified in SOAP headers, so it's crucial that you are able to specify these. **soap4r** handles this with the SOAP::Header::SimpleHeader class: by deriving a subclass and overloading *on_simple_outbound*, you can specify your own request headers. Here's an example class that you can modify to suit your needs:
+Other identifying details, aside from the access token, are still specified in SOAP headers, so it's crucial that you are able to specify these. **soap4r** handles this with the SOAP::Header::SimpleHeader class: by deriving a subclass and overloading *on_simple_outbound*, you can specify your own request headers. Here's an example class that you can modify to suit your needs:
 
 
     require 'rubygems'
@@ -32,10 +35,9 @@ Login details are specified in SOAP headers, so it's crucial that you are able t
     
     class ExampleHeaderHandler < SOAP::Header::SimpleHandler
     
-      def initialize(namespace, auth_token, user_agent, developer_token,
+      def initialize(namespace, user_agent, developer_token,
           client_customer_id)
         super(XSD::QName.new(namespace, 'RequestHeader'))
-        @auth_token = auth_token
         @user_agent = user_agent
         @developer_token = developer_token
         @client_customer_id = client_customer_id
@@ -44,15 +46,12 @@ Login details are specified in SOAP headers, so it's crucial that you are able t
       def on_simple_outbound
         ns = 'https://adwords.google.com/api/adwords/cm/v201306'
         header = SOAP::SOAPElement.new(nil)
-        auth_token = SOAP::SOAPElement.new(XSD::QName.new(ns, 'authToken'),
-            @auth_token)
         user_agent = SOAP::SOAPElement.new(XSD::QName.new(ns, 'userAgent'),
             @user_agent)
         dev_token = SOAP::SOAPElement.new(XSD::QName.new(ns, 'developerToken'),
             @developer_token)
         client_customer_id = SOAP::SOAPElement.new(XSD::QName.new(ns, 'clientCustomerId'),
              @client_customer_id)
-        header.add(auth_token)
         header.add(user_agent)
         header.add(dev_token)
         header.add(client_customer_id)
@@ -62,7 +61,7 @@ Login details are specified in SOAP headers, so it's crucial that you are able t
 
 It takes several parameters, most of which you should recognize (*auth_token* would be the authentication token from the previous step and *user_agent*, *developer_token* and *client_customer_id* are AdWords login credentials. 
 
-*namespace*, however, is trickier; this is the namespace for the specific service you're calling. For most services, this would be *https://adwords.google.com/api/adwords/cm/v201306*, but the *ManagedCustomerService*, for example, uses *https://adwords.google.com/api/adwords/mcm/v201306*. In order to check which namespace to use for the specific service you're invoking, check the *Namespace* entry in the [service's documentation page](https://developers.google.com/adwords/api/docs/reference/latest/ManagedCustomerService).
+*namespace*, however, is trickier; this is the namespace for the specific service you're calling. For most services, this would be *https://adwords.google.com/api/adwords/cm/v201402*, but the *ManagedCustomerService*, for example, uses *https://adwords.google.com/api/adwords/mcm/v201402*. In order to check which namespace to use for the specific service you're invoking, check the *Namespace* entry in the [service's documentation page](https://developers.google.com/adwords/api/docs/reference/latest/ManagedCustomerService).
 
 # Calling a service
 
