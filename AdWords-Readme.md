@@ -62,7 +62,7 @@ You can also pass API a manually constructed config hash like:
 
 To obtain OAuth2 client credentials, follow instructions on the wiki:
 
-> http://code.google.com/p/google-api-ads-ruby/wiki/OAuth2
+> https://github.com/googleads/google-api-ads-ruby/wiki/OAuth2
 
 Once the library instance is create, specify which service you're looking to use, and which version:
 
@@ -186,7 +186,7 @@ to run unit tests on the library
 
 Bug reports and feature requests can be posted on the library page:
 
-> http://code.google.com/p/google-api-ads-ruby/issues
+> https://github.com/googleads/google-api-ads-ruby/issues
 
 Questions can be asked on forum
 
