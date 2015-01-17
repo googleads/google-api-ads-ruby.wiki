@@ -15,7 +15,7 @@ Visit [Google Cloud Console](https://cloud.google.com/console) and:
 1. The newly created project should automatically open. Click **APIs & auth** to expand the menu, and then click **Credentials**.
 1. Click **CREATE NEW CLIENT ID** to create a new client identifier and client secret.
 1. Choose either **Installed application** or **Web application** depending on the style of your application
- * If you wish to use our sample code [setup_oauth2.rb](https://github.com/googleads/google-api-ads-ruby/blob/master/adwords_api/examples/v201309/misc/setup_oauth2.rb) to generate a refresh token, then you have to choose **Installed application**.
+ * If you wish to use our sample code [setup_oauth2.rb](https://github.com/googleads/google-api-ads-ruby/blob/master/adwords_api/examples/v201409/misc/setup_oauth2.rb) to generate a refresh token, then you have to choose **Installed application**.
  * If you choose **Web application**, you will also need to write your own web application that can complete the OAuth 2.0 flow.
 1. Click **Consent screen** and fill out the **Product name** field.
 1. Click **CREATE CLIENT ID** to complete the registration. Client ID and client secret will be created and displayed.
@@ -41,7 +41,7 @@ There are a few optional parameters listed in the [configuration file example](h
 
 # Running OAuth2.0 example
 
-Each example in our [client libraries](https://developers.google.com/adwords/api/docs/clientlibraries) shows how to execute a request with OAuth2.0 authentication. For Ruby see the [AdWords example](https://github.com/googleads/google-api-ads-ruby/blob/master/adwords_api/examples/v201309/misc/setup_oauth2.rb) and the [DFP example](https://github.com/googleads/google-api-ads-ruby/blob/master/dfp_api/examples/v201311/common/setup_oauth2.rb) on git. These examples require 'Installed App' application type client identification.
+Each example in our [client libraries](https://developers.google.com/adwords/api/docs/clientlibraries) shows how to execute a request with OAuth2.0 authentication. For Ruby see the [AdWords example](https://github.com/googleads/google-api-ads-ruby/blob/master/adwords_api/examples/v201409/misc/setup_oauth2.rb) and the [DFP example](https://github.com/googleads/google-api-ads-ruby/blob/master/dfp_api/examples/v201409/common/setup_oauth2.rb) on git. These examples require 'Installed App' application type client identification.
 
 Provided the configuration file was set up correctly, you will get an authentication URL and a  prompt for the verification string when running this example from the command line. Copy and paste the auth URL into a browser to obtain the verification string. You will need to log in with your AdWords account credentials.
 
