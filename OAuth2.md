@@ -37,7 +37,7 @@ The required parameters are:
      :oauth2_client_secret: SECRET_HERE # used to specify the secret from the previous step
     ...
 
-There are a few optional parameters listed in the [configuration file example](https://github.com/googleads/google-api-ads-ruby/blob/master/adwords_api/adwords_api.yml#L15). See the [OAuth2.0](https://developers.google.com/accounts/docs/OAuth2InstalledApp) documentation for more details.
+There are a few optional parameters listed in the [configuration file example](https://github.com/googleads/google-api-ads-ruby/blob/master/adwords_api/adwords_api.yml#L15). See the [OAuth2.0](https://developers.google.com/accounts/docs/OAuth2InstalledApp) documentation for more details. The configuration file example also includes parameters that would be useful for setting up service accounts. For more information on service accounts, see the [Service Accounts](https://developers.google.com/identity/protocols/OAuth2ServiceAccount) documentation.
 
 # Running OAuth2.0 example
 
