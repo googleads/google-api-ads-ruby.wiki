@@ -44,7 +44,7 @@ In order to access the AdWords API it is required to set the following parameter
 
 ## Selecting AdWords account
 
-For most of the AdWords API queries an advertiser account needs to be specified. An exception to this is the [ServicedAccountService](https://developers.google.com/adwords/api/docs/reference/latest/ServicedAccountService) which we use to retrieve the account hierarchy. Once retrieved, we render the tree for the user to select an account to work with.
+For most of the AdWords API queries an advertiser account needs to be specified. An exception to this is the [ManagedCustomerService](https://developers.google.com/adwords/api/docs/reference/v201509/ManagedCustomerService) which we use to retrieve the account hierarchy. Once retrieved, we render the tree for the user to select an account to work with.
 
 This part is handled by [AccountController](https://github.com/googleads/google-api-ads-ruby/blob/master/adwords_api/examples/adwords_on_rails/app/controllers/account_controller.rb). It retrieves the data via the API and passes it to the [Account model](https://github.com/googleads/google-api-ads-ruby/blob/master/adwords_api/examples/adwords_on_rails/app/models/account.rb) to create Account objects. As the `AdwordsAPI` object is session-specific we don't want to offload this completely to the model.
 
