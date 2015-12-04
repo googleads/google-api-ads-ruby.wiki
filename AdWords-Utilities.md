@@ -3,7 +3,7 @@ Report Utils
 
 Reporting in AdWords isn't done through a conventional SOAP service, so to ease usage of this feature, the Ruby library includes a [ReportUtils](https://github.com/googleads/google-api-ads-ruby/blob/master/adwords_api/lib/adwords_api/report_utils.rb) class that includes various helper methods to fetch reports from the API.
 
-We've included examples of some ways to use the ReportUtils in the [master/adwords_api/examples/v201509/reporting](https://github.com/googleads/google-api-ads-ruby/tree/master/adwords_api/examples/v201509/reporting) folder of the AdWords gem.
+We've included examples of some ways to use the ReportUtils in the examples/vXXXXXX/reporting folder of the AdWords gem.
 
 The ReportUtils makes available two methods of specifying your report (XML/Hash and AWQL), and two methods of retrieving the report results (as a string and downloading to a file). There are four methods on the ReportUtils, to support each combination of these options.
 
