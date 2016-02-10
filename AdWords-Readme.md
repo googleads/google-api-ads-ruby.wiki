@@ -12,18 +12,15 @@ collections.
 
 ## 1 - Installation:
 
-google-adwords-api and google-adx-buyer-api are ruby gems. See http://docs.rubygems.org/read/book/1
+google-adwords-api is a ruby gem. See http://guides.rubygems.org/what-is-a-gem/
 
-Install them using the gem install command:
+Install it using the gem install command:
 
     $ gem install --remote google-adwords-api
-    $ gem install --remote google-adx-buyer-api
 
-Please note the google-adx-buyer-api gem contains only DoubleClick Ad Exchange Buyer client library examples. You need the AdWords library in order to use it which is installed automatically as a dependency.
-
-The following gem libraries are required:
-  - savon;
-  - google-ads-common.
+The following gem libraries are required, and will be installed automatically with the `gem install` command:
+  - google-ads-savon
+  - google-ads-common
 
 
 ## 2 - Using the client library:
@@ -168,18 +165,22 @@ Enabling this option will set the headers required to request the server to resp
 
 ## Rake targets
 
+To regenerate stubs:
+
     $ rake generate
 
-to regenerate the stubs if needed
+This also takes optional arguments so you can generate only for a single version or single service within a version:
 
-    $ gem build google-adwords-api.gemspec
-    $ gem build google-adx-buyer-api.gemspec
+    $ rake generate[version]
+    $ rake generate[version,service]
 
-to build the gems
+To build the gem:
+
+    $ rake build
+
+To run unit tests:
 
     $ rake test
-
-to run unit tests on the library
 
 
 ## Where do I submit bug reports and feature requests?
