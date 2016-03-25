@@ -81,9 +81,9 @@ or add it to the bash configuration file:
     $ echo 'export RUBYOPT="rubygems"' >> ~/.bashrc
 
 
-## Using OAuth2.0
+## Using OAuth2
 
-It is recommended to use OAuth2.0 authentication method instead of ClientLogin (explicit email/password combination). OAuth2.0 support is almost transparent to the library user. In order to use OAuth you just need to:
+It is recommended to use OAuth2 authentication method instead of ClientLogin (explicit email/password combination). OAuth2 support is almost transparent to the library user. In order to use OAuth you just need to:
 
   - set authentication method to 'OAuth2' in the configuration;
 
