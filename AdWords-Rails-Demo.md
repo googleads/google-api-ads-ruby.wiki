@@ -8,7 +8,7 @@ We expect you to have already downloaded and set up the demo application as cove
 
 The first thing the demo tries to acquire is user authorization information. While the application itself has no stored data, it will not be functional without access to the AdWords API. This is achieved via ApplicationController [before_filter](https://github.com/googleads/google-api-ads-ruby/blob/master/adwords_api/examples/adwords_on_rails/app/controllers/application_controller.rb#L5).
 
-The demo application uses OAuth2.0 authentication method which requires an access token to access the API. In case the token is present in the current session, we allow the view to render, otherwise the browser is redirected to the Google login page.
+The demo application uses OAuth2 authentication method which requires an access token to access the API. In case the token is present in the current session, we allow the view to render, otherwise the browser is redirected to the Google login page.
 
 **Note:** Here we only check if we have any token in the session. We can’t check if it is valid as the only way to find this out with the current library is to make an AdWords API request.
 
