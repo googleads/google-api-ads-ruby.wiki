@@ -16,9 +16,9 @@ should do the trick.
 
 # Authentication
 
-You will need to authenticate using OAuth 2.0 by adding an HTTP header. You can get an access token following the steps on our [OAuth 2.0 Guide](https://developers.google.com/accounts/docs/OAuth2InstalledApp#handlingtheresponse). These steps show how to set up the HTTP request in order to get the correct response, not using our client library. Unfortunately, using soap4r, you may need to manually patch the library a bit to add the HTTP headers.
+You will need to authenticate using OAuth2 by adding an HTTP header. You can get an access token following the steps on our [OAuth2 Guide](https://developers.google.com/accounts/docs/OAuth2InstalledApp#handlingtheresponse). These steps show how to set up the HTTP request in order to get the correct response, not using our client library. Unfortunately, using soap4r, you may need to manually patch the library a bit to add the HTTP headers.
 
-The HTTP header to authenticate with OAuth 2.0 will be of the form:
+The HTTP header to authenticate with OAuth2 will be of the form:
 
     Authorization: Bearer [access_token]
 
