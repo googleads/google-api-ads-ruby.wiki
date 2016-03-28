@@ -64,10 +64,12 @@ To begin uploading operations, you need an UploadUrl, which is retrieved via the
 
     incremental_helper = batch_job_utils.start_incremental_upload(upload_url)
 
-From here, you interact with the helper to upload your operations, and the helper interfaces with the batch_job_utils itself.
+From here, you interact with the helper to upload your operations, and the helper interfaces with the batch_job_utils itself. The operations are formatted the same way as they would be for any normal service call, with one exception. You must explicitly define the `:xsi_type` of the operation, since the BatchJobService supports more than one operation type, so it knows what kind of data you're giving it.
 
     operations = {
-      # Fill this Hash out as you would for any normal SOAP calls for supported services.
+      :xsi_type => 'OPERATION_TYPE' # e.g. CampaignOperation
+      # Fill this Hash out as you would for any 
+      # normal SOAP calls for supported services.
     }
     incremental_helper.upload(operations)
 
