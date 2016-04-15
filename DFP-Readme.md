@@ -186,7 +186,7 @@ Enabling this option will set the headers required to request the server to resp
 External dependencies should be pulled automatically on gem install. Here is the list though:
 
   - Google Ads Common library (google-ads-common);
-  - Savon 'the heavy metal Ruby SOAP client' (savon).
+  - Google Ads Savon 'the heavy metal Ruby SOAP client' (google-ads-savon).
 
 
 # Where do I submit bug reports and feature requests?
