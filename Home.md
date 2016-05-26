@@ -7,5 +7,8 @@ Here are some useful links to get you started.
    - [[AdWords Rails Demo]]: AdWords API with Ruby on Rails demo code walkthrough
    - [[AdWords Utilities]]: Documentation about how to use existing AdWords helper classes
  - [[DFP Readme]]: Google's DoubleClick For Publishers API Ruby Client Library Readme
- - [[OAuth2]]: Using OAuth2 in Ruby Client Library
+ - Using OAuth2 in Ruby Client Library
+* [[API access on behalf of your clients (web flow)]]
+* [[API access using own credentials (installed application flow)]]
+* [[API access using own credentials (server to server flow)]]
  - [[Contributing]]: How to contribute to the project
