@@ -2,7 +2,7 @@ Welcome to the google-api-ads-ruby wiki!
 
 Here are some useful links to get you started.
 
- - [[AdWords Readme]]: Google AdWords and DoubleClick Ad Exchange Buyer Client Library Readme
+ - [[AdWords Readme]]: Google AdWords API Ruby Client Library Readme
    - [[AdWords No Client Library]]: How to use the AdWords API in Ruby without the client library
    - [[AdWords Rails Demo]]: AdWords API with Ruby on Rails demo code walkthrough
    - [[AdWords Utilities]]: Documentation about how to use existing AdWords helper classes
