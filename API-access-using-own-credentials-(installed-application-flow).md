@@ -17,7 +17,7 @@ Follow the steps for the product you're using to generate a **client ID and secr
 
 1. In a terminal, navigate to the OAuth2 example for your product.
 
-    * [AdWords setup_oauth2.rb](https://github.com/googleads/google-api-ads-ruby/blob/master/adwords_api/examples/v201802/misc/setup_oauth2.rb)
+    * [AdWords setup_oauth2.rb](https://github.com/googleads/google-api-ads-ruby/blob/master/adwords_api/examples/v201809/misc/setup_oauth2.rb)
 
 1. Run this example via the command line.
 
