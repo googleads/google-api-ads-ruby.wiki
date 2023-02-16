@@ -4,14 +4,11 @@ This guide will walk you through how to setup OAuth2 for API access using your o
 
 Follow the steps for the product you're using to generate a **service account ID and a *JSON key file**, then come back to this page.
 
-> If you're an AdWords user, please note that this flow requires a [Google Apps Domain](https://apps.google.com).
-
-* [AdWords](https://developers.google.com/adwords/api/docs/guides/authentication#setting_up_service_account_access)
-* [DFP](https://developers.google.com/doubleclick-publishers/docs/authentication#service)
+* [AdManager](https://developers.google.com/ad-manager/api/authentication)
 
 ### Step 2 - Setting up the client library
 
-Under the **authentication** section of your **adwords_api.yml** or **dfp_api.yml** file, set the full path to your JSON keyfile.
+Under the **authentication** section of your **ad_manager_api.yml** file, set the full path to your JSON keyfile.
 
 ```
 :oauth2_keyfile: INSERT_OAUTH2_KEYFILE_HERE
