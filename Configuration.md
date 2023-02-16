@@ -8,13 +8,13 @@ There are other pieces of information that you can use to customize the client l
 
 ### Using a configuration file
 
-In order to use the library, you need to specify some configuration, whether by file or by passing arguments at runtime. By default, the library will look in your environment home directory for a file called `adwords_api.yml` or `dfp_api.yml`, depending on the library you're using.
+In order to use the library, you need to specify some configuration, whether by file or by passing arguments at runtime. By default, the library will look in your environment home directory for a file called `ad_manager_api.yml`.
 
 Alternatively, you can pass it a specific file destination as you instantiate it, like this:
 
-    adwords = AdwordsApi::Api.new(filename)
+    ad_manager = AdManagerApi::Api.new(filename)
 
-The format of this configuration file is standard YAML with symbols as names. You can see the default files for [AdWords](https://github.com/googleads/google-api-ads-ruby/blob/master/adwords_api/adwords_api.yml) and [DFP](https://github.com/googleads/google-api-ads-ruby/blob/master/dfp_api/dfp_api.yml). This results in all field names having a `:` both before and after the name, for example:
+The format of this configuration file is standard YAML with symbols as names. You can see the default files for [Ad Manager](https://github.com/googleads/google-api-ads-ruby/blob/main/ad_manager_api/ad_manager_api.yml). This results in all field names having a `:` both before and after the name, for example:
 
     :authentication:
       :method: OAuth2
@@ -27,10 +27,11 @@ Note that values are nested. The nesting is important, and if you move a value t
 
 Lastly, you can specify the entire config in a hash passed to the new `Api` object, bypassing the file entirely. For example:
 
-    adwords = AdwordsApi::Api.new({
+    ad_manager = AdManagerApi::Api.new({
       :authentication => {
         :method => 'OAuth2',
-        :oauth2_client_id => 'client_id'
+        :oauth2_client_id => 'INSERT_OAUTH2_CLIENT_ID_HERE',
+        :oauth2_client_secret => 'INSERT_OAUTH2_CLIENT_SECRET_HERE',
         # etc.
       }
     })
@@ -49,11 +50,8 @@ This section pertains to all Within the `authentication` section, the options ar
  * `refresh_token`: An OAuth2 refresh token that will allow the library to fetch a new access token if none is provided or the current one expires.
  * `issued_at`: The time that the access token was issued, for example: `2013-12-11 19:15:11.899607226 -05:00`
  * `expires_in`: The number of seconds after `issued_at` when the access token will expire, usually 3600.
-* [AdWords API only] `developer_token`: The developer token you got via your MCC account.
-* [AdWords API only] `client_customer_id`: The client customer ID of the account you want to access.
-* [AdWords API only] `user_agent`: The string you want to use to identify your app in the HTTP user agent.
-* [DFP API only] `application_name`: Your application name, which will be passed along in the request.
-* [DFP API only] `network_code`: The network on which you want your request to operate.
+* [Ad Manager API only] `application_name`: Your application name, which will be passed along in the request.
+* [Ad Manager API only] `network_code`: The network on which you want your request to operate.
 * [Optional] `oauth2_extra_scopes`: An array (wrap the value in `[]` if you only want to use one) which contains extra scopes to use when generating tokens. This can allow you to use the same token across different APIs.
 * [Web flow only] `oauth2_callback`: The callback to use with [web authentication flow].(https://developers.google.com/accounts/docs/OAuth2WebServer).
 * [Web flow only] `oauth2_state`: The state parameter for web authentication flow.
